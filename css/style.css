@@ -31,13 +31,13 @@
     display: none;
 }
 
-.boton:hover{
+.boton:hover {
     background-color: #a6bceb;
     color: black;
 }
 
 
-.menu{
+.menu {
     padding: 15px;
     display: flex;
     flex-direction: row;
@@ -48,16 +48,16 @@
     top: 0;
 }
 
-.header__img{
+.header__img {
     width: 150px;
     transition: width 0.5s;
 }
 
-.header__img:hover{
+.header__img:hover {
     width: 200px;
 }
 
-.link__menu{
+.link__menu {
     color: white;
     text-decoration: none;
     margin-left: 30px;
@@ -65,29 +65,31 @@
     transition: color 0.5s;
 }
 
-.link__menu:hover{
+.link__menu:hover {
     color: orange;
 }
 
-.ilustraciones{
+.ilustraciones {
     display: none;
 }
 
-.article__div{
+.article__div {
     width: 325px;
     height: 100%;
     transition: width 0.5s;
 }
-.article__img{
+
+.article__img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-.article__div:hover{
+
+.article__div:hover {
     width: 350px;
 }
 
-.presentacion{
+.presentacion {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: 2fr;
@@ -96,27 +98,90 @@
     grid-template-areas: "titulo" "box__article";
 }
 
-.titulo{
+.titulo {
     display: flex;
     justify-content: center;
     grid-area: titulo;
 }
 
-.box__article{
+.box__article {
     display: grid;
     grid-area: box__article;
+
 }
 
 
-.box{
+.box {
     border-radius: 8px;
     box-shadow: 1px 1px 8px rgba(46, 46, 46, 0.616);
     margin: 30px;
     height: auto;
     padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
-.p__box{
+.p__box {
     font-size: 20px;
     word-spacing: 6px;
+}
+
+.img__box {
+    display: none;
+}
+
+.footer {
+    background-color: #0b101af1;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+}
+
+
+.logo__footer {
+    max-width: 200px;
+}
+
+.pequeño {
+    display: block;
+}
+
+.grande {
+    display: none;
+}
+
+
+.section__mante {
+    margin-top: 100px;
+}
+
+.article__mante {
+    /* border: solid red 1px; */
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    padding: 10px 60px 10px 60px;
+    border-radius: 8px;
+    margin: 20px;
+    box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.425);
+}
+
+
+.img__mante {
+    max-width: 500px;
+    margin-left: 20px;
+    margin-right: 20px;
+    height: 100%;
+    object-fit: cover;
+    transition: max-width 1s;
+    display: none;
+}
+
+.img__mante:hover{
+    max-width: 600px;    
 }
