@@ -9,45 +9,50 @@
 
 }
 
+/* container with maximum size */
 .container {
     max-width: 1300px;
     margin: 0 auto;
-    /* border: solid 1px red; */
 }
 
-.main {
-    padding-top: 150px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.imgpc {
-    width: 500px;
-}
-
+/* standard style for the buttons  */
 .boton {
     display: none;
+    margin-top: 8px;
+    text-decoration: none;
+    padding: 12px;
+    background-color: #0b101a;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.2s;
 }
 
+/* We change the color and highlight it when hovering the cursor over it, using transform */
 .boton:hover {
-    background-color: #a6bceb;
-    color: black;
+    background-color: #1f293d;
+    transform: translateY(-2px);
 }
 
 
+/*  We set the menu's z-index to 10 so that it sits above all other elements on
+ the page and does not overlap with them*/
 .menu {
+    z-index: 10;
     padding: 15px;
     display: flex;
     flex-direction: row;
     align-items: center;
     background-color: #0b101af1;
     justify-content: space-evenly;
+    /* Aplicamos position: sticky y top: 0
+    para que nos acompañe a medida que nos desplazamos hacia abajo en la página*/
     position: sticky;
     top: 0;
 }
 
+/*  We assign a size to the logo, 
+and subsequently a size change on hover, with a 0.5s transition*/
 .header__img {
     width: 150px;
     transition: width 0.5s;
@@ -57,6 +62,7 @@
     width: 200px;
 }
 
+/* We assign a transition to the color on hover */
 .link__menu {
     color: white;
     text-decoration: none;
@@ -69,8 +75,14 @@
     color: orange;
 }
 
+/* article about the illustrations */
 .ilustraciones {
     display: none;
+    height: 600px;
+    position: relative;
+    flex-direction: row;
+    position: relative;
+    overflow: hidden;
 }
 
 .article__div {
@@ -79,21 +91,87 @@
     transition: width 0.5s;
 }
 
+/* Cuando el cursor se sitúa sobre el contenedor que alberga las imágenes,
+ este aumenta de tamaño y las imágenes se ven más grandes,
+ con una transición de 0,5 s que hace que el cambio resulte más fluido */
+.article__div:hover {
+    width: 370px;
+}
+
+/* We adjust the images so that they fill the entire container without 
+becoming distorted, using `object-fit`, and we add an entry animation—specifying 
+its name and duration—while ensuring the final state is maintained*/
 .article__img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    opacity: 0;
+    animation-name: aparecer;
+    animation-duration: 0.8s;
+    animation-fill-mode: forwards;
 }
 
-.article__div:hover {
-    width: 350px;
+/* We give the animation a delay so that it appears little by little to each child */
+.article__div:nth-child(1) .article__img {
+    animation-delay: 0.2s;
 }
 
+.article__div:nth-child(2) .article__img {
+    animation-delay: 0.4s;
+}
+
+.article__div:nth-child(3) .article__img {
+    animation-delay: 0.6s;
+}
+
+
+.article__div:nth-child(4) .article__img {
+    animation-delay: 0.8s;
+}
+
+/* Creamos la animación utilizando fotogramas clave del 0 % al 100 % */
+@keyframes aparecer {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* We position the logo using absolute positioning and assign an animation to it */
+.logo__ilustracion {
+    display: none;
+    position: absolute;
+    left: 250px;
+    top: 150px;
+    max-width: 800px;
+    opacity: 0;
+    animation-name: entrarIzquierda;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+}
+
+/* We set the initial opacity to 0 and position the element on the y-axis; subsequently, 
+we move it toward the center */
+@keyframes entrarIzquierda {
+    0% {
+        opacity: 0;
+        transform: translate(-150%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0);
+    }
+}
+
+/* We assign a grid to the item in order to subsequently adjust its containers */
 .presentacion {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: 2fr;
-    /* border: solid red 1px; */
     margin-top: 40px;
     grid-template-areas: "titulo" "box__article";
 }
@@ -107,13 +185,11 @@
 .box__article {
     display: grid;
     grid-area: box__article;
-
 }
-
 
 .box {
     border-radius: 8px;
-    box-shadow: 1px 1px 8px rgba(46, 46, 46, 0.616);
+    box-shadow: 1px 1px 8px #2E2E2E9D ;
     margin: 30px;
     height: auto;
     padding: 30px;
@@ -132,6 +208,7 @@
     display: none;
 }
 
+/* styles for the footer */
 .footer {
     background-color: #0b101af1;
     padding: 10px;
@@ -147,6 +224,7 @@
     max-width: 200px;
 }
 
+/* We provide two different logos to swap between as the page size changes */
 .pequeño {
     display: block;
 }
@@ -155,23 +233,43 @@
     display: none;
 }
 
+/* Mantenimiento */
 
-.section__mante {
-    margin-top: 100px;
-}
-
+/* We assign a minimum width to the container and an animation reusing an
+existing one, entrarIzquierda 
+enter from the left and create a new one for an appearance from the right */
 .article__mante {
-    /* border: solid red 1px; */
     min-height: 300px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    padding: 10px 60px 10px 60px;
+    padding: 10px 60px 10px 40px;
     border-radius: 8px;
     margin: 20px;
-    box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.425);
+    box-shadow: 1px 1px 80px #3333336C;
+    animation-name: entrarIzquierda;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+}
+.article__mante:nth-child(2) {
+     animation-name: entrarDerecha;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+}
+@keyframes entrarDerecha {
+    0% {
+        opacity: 0;
+        transform: translate(150%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0);
+    }
 }
 
-
+/* We assign a maximum size to the image,
+but add a hover effect to increase its size, along with a transition */
 .img__mante {
     max-width: 500px;
     margin-left: 20px;
@@ -182,6 +280,255 @@
     display: none;
 }
 
-.img__mante:hover{
-    max-width: 600px;    
+.img__mante:hover {
+    max-width: 600px;
+}
+
+.tituloLat {
+    display: none;
+}
+
+/* We create a table and assign its styles */
+.mantenimiento__tabla {
+    display: none;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 16px;
+    font-family: Arial, sans-serif;
+}
+
+.mantenimiento__tabla h2 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.mantenimiento__tabla p {
+    text-align: center;
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.tabla__rendimiento {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tabla__rendimiento th,
+.tabla__rendimiento td {
+    padding: 14px 16px;
+    border: 1px solid #dcdcdc;
+    text-align: left;
+}
+
+.tabla__rendimiento thead {
+    background-color: #0b101a;
+    color: #ffffff;
+}
+
+/* The background color changes when you hover the cursor over it. */
+.tabla__rendimiento tbody tr:hover {
+    background-color: #e6eef8;
+}
+
+
+/* configuraciones */
+/* titulo */
+.titulo__Section {
+    margin: 40px;
+    text-align: center;
+}
+.eleccion__componentes {
+    margin: 50px;
+}
+
+.h2__article {
+    margin: 0 0 30px 0;
+}
+/* Main container that groups the cards */
+.recomendaciones {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Título*/
+.recomendaciones__titulo {
+    width: 100%;
+    text-align: center;
+    color: #0b101a;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+/* Style of each card*/
+.recomendaciones__tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    padding: 24px;
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.212);
+    /* Smooth transition for the hover effect */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/*Link that wraps around each card*/
+.recomendaciones__link {
+    flex: 1 1 300px;
+    max-width: 360px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+}
+
+/* elevation and border on hover */
+.recomendaciones__tarjeta:hover {
+    transform: translateY(-6px);
+    border: solid black 1px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Name of each PC profile, with a separator line below */
+.recomendaciones__subtitulo {
+    color: #0b101a;
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #0b101a;
+}
+
+/* List of components without styles */
+.recomendaciones__lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.recomendaciones__item {
+    color: #555555;
+    padding: 10px 0;
+    border-bottom: 1px solid rgb(24, 24, 24);
+    font-size: 15px;
+}
+
+.recomendaciones__item span {
+    color: black;
+}
+
+
+/* registro*/
+
+/* log container */
+.registro {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.registro__titulo {
+    text-align: center;
+    color: #0b101a;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.registro__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.registro__grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.registro__label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #222222;
+}
+
+.registro__input {
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #222222;
+    transition: border-color 0.3s;
+}
+
+.registro__input:focus {
+    border-color: #0b101a;
+}
+
+.registro__boton {
+    margin-top: 8px;
+    text-decoration: none;
+    padding: 12px;
+    background-color: #0b101a;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.registro__boton:hover {
+    background-color: #1f293d;
+    transform: translateY(-2px);
+}
+
+
+/*botón */
+.boton__oscuro {
+    display: none;
+    padding: 8px 14px;
+    background-color: orange;
+    color: #0b101a;
+    border: none;
+    border-radius: 3px;
+}
+
+/*class for adding the body using JS */
+.modo__oscuro {
+    background-color: #0B101A;
+    color: white;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+.modo__oscuro .tabla__rendimiento {
+    background-color: #161d2b;
+    color: white;
+}
+
+.modo__oscuro .tabla__rendimiento th,
+.modo__oscuro .tabla__rendimiento td {
+    border-color: #2f3b52;
+}
+
+.modo__oscuro .boton {
+    outline: solid 1px white;
+}
+
+.modo__oscuro .tabla__rendimiento tbody tr:hover {
+    background-color: #1f293d;
+}
+
+.modo__oscuro .mantenimiento__tabla p {
+    color: #d4d4d4;
 }

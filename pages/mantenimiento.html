@@ -17,13 +17,15 @@
                 <a href="../index.html"><img class="header__img" src="../assets/img/logo2.png" alt=""></a>
             </div>
             <div>
-                <a class="link__menu" href="">Montar</a>
-                <a class="link__menu" href="./pages/mantenimiento.html">Mantenimiento</a>
-                <a class="link__menu" href="">Registrarse</a>
+                <a class="link__menu" href="../pages/montar.html">Montar</a>
+                <a class="link__menu" href="../pages/mantenimiento.html">Mantenimiento</a>
+                <a class="link__menu" href="../pages/registro.html">Registrarse</a>
             </div>
+            <button class="boton__oscuro" id="btnTema">modo oscuro</button>
         </header>
         <section class="section__mante">
             <article class="article__mante">
+                <h2 class="titulo__art">Limpieza</h2>
                 <p>Con el equipo apagado y desconectado, afloja el polvo de los ventiladores y disipadores con una
                     brocha suave y expúlsalo con ráfagas cortas de aire comprimido, manteniendo el bote vertical y
                     sujetando las aspas para evitar que giren y dañen los componentes, ya que la suciedad acumulada
@@ -32,6 +34,7 @@
                 <img src="../assets/img/polvo.webp" class="img__mante" alt="">
             </article>
             <article class="article__mante">
+                <h2 class="titulo__art tituloSup">Pasta Termica</h2>
                 <img src="../assets/img/pastaTermica.jpeg" class="img__mante" alt="">
                 <p>Generalmente se recomienda cambiar la pasta térmica cada 2 o 3 años, aunque en equipos sometidos a un
                     uso muy intensivo, como gaming exigente, renderizado 3D o overclocking, o en portátiles suele
@@ -41,8 +44,64 @@
                     las microimperfecciones entre el procesador y el disipador; sustituirla garantiza una buena
                     transferencia térmica, evita el sobrecalentamiento y la pérdida de rendimiento, y ayuda a prolongar
                     la vida útil de los componentes.</p>
+                <h2 class="titulo__art tituloLat">Pasta Termica</h2>
             </article>
-            <article></article>
+            <article class="article__mante">
+                <h2 class="titulo__art">Software y temperatura</h2>
+                <p>Se recomienda realizar un chequeo trimestral para mantener el rendimiento y la estabilidad del
+                    equipo: revisa las temperaturas del procesador y la tarjeta gráfica con software especializado para
+                    detectar a tiempo cualquier exceso de calor, mantén actualizados el sistema operativo, los
+                    controladores y la BIOS para corregir fallos y mejorar la compatibilidad, y libera espacio en el
+                    disco eliminando archivos temporales y desactivando aplicaciones innecesarias al inicio para evitar
+                    lentitud y bloqueos.</p>
+                <img src="../assets/img/temperatura.jpeg" class="img__mante" alt="">
+            </article>
+        </section>
+        <section class="mantenimiento__tabla">
+            <h2>Mejora de rendimiento con un buen mantenimiento</h2>
+            <p>Valores orientativos que pueden variar según el hardware, la antigüedad y el uso del equipo.</p>
+            <table class="tabla__rendimiento">
+                <thead>
+                    <tr>
+                        <th>Aspecto del PC</th>
+                        <th>Sin mantenimiento</th>
+                        <th>Con buen mantenimiento</th>
+                        <th>Mejora típica</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Temperatura del procesador (CPU)</td>
+                        <td>85 °C a 95 °C bajo carga</td>
+                        <td>65 °C a 78 °C bajo carga</td>
+                        <td>Reducción de 10 °C a 20 °C</td>
+                    </tr>
+                    <tr>
+                        <td>Estabilidad en juegos y tareas exigentes</td>
+                        <td>Bajones de FPS por exceso de calor</td>
+                        <td>Frecuencias estables sin frenos térmicos</td>
+                        <td>Más fluidez y menos tirones</td>
+                    </tr>
+                    <tr>
+                        <td>Tiempo de arranque del sistema</td>
+                        <td>45 a 90 segundos</td>
+                        <td>15 a 30 segundos</td>
+                        <td>Inicio entre un 30 % y un 60 % más rápido</td>
+                    </tr>
+                    <tr>
+                        <td>Nivel de ruido de los ventiladores</td>
+                        <td>Alto de forma constante</td>
+                        <td>Moderado y silencioso en reposo</td>
+                        <td>Menor desgaste y más confort</td>
+                    </tr>
+                    <tr>
+                        <td>Espacio libre y respuesta del disco</td>
+                        <td>Lentitud al abrir programas</td>
+                        <td>Carga ágil de archivos y aplicaciones</td>
+                        <td>Mayor velocidad de lectura y escritura</td>
+                    </tr>
+                </tbody>
+            </table>
         </section>
         <footer class="footer">
             <img class="logo__footer pequeño" src="../assets/img/MontaPC.png" alt="">
@@ -51,5 +110,5 @@
         </footer>
     </div>
 </body>
-
+<script src="../js/script.js"></script>
 </html>

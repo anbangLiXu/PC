@@ -1,16 +1,21 @@
+
+
 @media (min-width: 600px) {
-
-    .imgpc {
-        width: 800px;
-    }
-
     .footer {
         flex-direction: row;
+    }
+
+    .titulo__art {
+        margin: 20px;
     }
 }
 
 
 @media (min-width: 750px) {
+
+    .boton__oscuro {
+        display: block;
+    }
 
     .img__box {
         min-width: 100px;
@@ -25,11 +30,28 @@
     .grande {
         display: block;
     }
+
+
+    .titulo__art {
+        margin-left: 20px;
+    }
 }
 
 @media (min-width: 1000px) {
     .img__mante {
         display: block;
+    }
+
+    .tituloSup {
+        display: none;
+    }
+
+    .tituloLat {
+        display: block;
+    }
+
+    .article__mante {
+        flex-direction: row;
     }
 
     .box__article {
@@ -40,25 +62,19 @@
 
     .ilustraciones {
         display: flex;
-        flex-direction: row;
-        height: 600px;
     }
 
     .boton {
-        min-width: 100px;
-        height: 50px;
-        background-color: #6a85be;
-        border: solid #2b3750 1px;
-        justify-content: center;
-        text-decoration: none;
-        color: white;
-        align-items: center;
-        display: flex;
-        border-radius: 7px;
-        transition: background-color 0.75s, color 0.75s;
-        font-size: 30px;
-        margin: 20px
+        display: block;
     }
 }
 
-@media (min-width: 1280px) {}
+@media (min-width: 1280px) {
+    .logo__ilustracion {
+        display: block;
+    }
+
+    .mantenimiento__tabla {
+        display: block;
+    }
+}
